@@ -134,3 +134,60 @@ body {
     margin-top: 1.5rem;
   }
 }
+
+/* ============================================================
+   Added for the Research / Outreach / Contact pages
+   ============================================================ */
+
+/* Pages with no right-hand photo: drop the third column */
+.content-layout.no-photo {
+  grid-template-columns: 160px 1fr;
+}
+
+/* Marks the current page in the sidebar */
+.site-nav a.current {
+  font-weight: 600;
+  color: #222;
+}
+
+/* Research entries: topic heading, plot, caption, text, paper link */
+.main-content h3 {
+  font-size: 1.15rem;
+  margin: 2.2rem 0 0.6rem;
+}
+
+.main-content h3:first-of-type {
+  margin-top: 0;
+}
+
+.research-figure {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 0 0.4rem;
+}
+
+.figure-caption {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0 0 1rem;
+}
+
+.paper-link {
+  margin-bottom: 0.5rem;
+}
+
+.paper-link a {
+  color: #0366d6;
+  text-decoration: none;
+}
+
+.paper-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .content-layout.no-photo {
+    grid-template-columns: 1fr;
+  }
+}
