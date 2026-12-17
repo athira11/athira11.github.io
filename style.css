@@ -173,6 +173,13 @@ body {
   margin: 0 0 1rem;
 }
 
+.research-pdf {
+  width: 100%;
+  height: 480px;   /* fixed, the viewer cannot size to content */
+  border: 1px solid #ddd;
+  margin: 0 0 0.4rem;
+}
+
 .paper-link {
   margin-bottom: 0.5rem;
 }
