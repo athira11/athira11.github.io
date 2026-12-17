@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Dr. Athira Menon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Dr. Athira Menon</h1>
+  <p class="tagline">Stellar Astrophysicist | Binary stars, nucleosynthesis, compact objects</p>
+  <p class="profiles">
+    <a href="https://scholar.google.com/">Google Scholar</a>
+    <a href="https://ui.adsabs.harvard.edu/">ADS</a>
+    <a href="https://www.linkedin.com/">LinkedIn</a>
+  </p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="research.html" class="active">Research</a>
+  <a href="outreach.html">Outreach</a>
+  <a href="contact.html">Contact</a>
+  <a href="Athira_Menon_CV.pdf">CV</a>
+</nav>
+
+<h2>Research</h2>
+
+<!-- Each entry: plot, paragraph, paper link. Copy a block to add another topic. -->
+
+<div class="entry">
+  <h3>Mergers of massive stars</h3>
+  <figure>
+    <img src="plots/mergers.png" alt="Merger models compared with blue supergiants in the LMC">
+    <figcaption>Caption for the figure goes here.</figcaption>
+  </figure>
+  <p>Blue supergiants sit in a part of the Hertzsprung-Russell diagram that single-star models struggle to populate. I built a large grid of merger models of evolved massive binaries and showed that the resulting stars reproduce the observed numbers, positions and surface abundances of blue supergiants in the Large Magellanic Cloud, which points to mergers as a common outcome of massive binary evolution.</p>
+  <p class="paper"><a href="https://arxiv.org/abs/2311.05581">Menon et al. (2024)</a></p>
+</div>
+
+<div class="entry">
+  <h3>Massive contact binaries</h3>
+  <figure>
+    <img src="plots/contact-binaries.png" alt="Model grid and synthetic populations of massive contact binaries">
+    <figcaption>Caption for the figure goes here.</figcaption>
+  </figure>
+  <p>Two massive stars in contact share an envelope while still burning hydrogen, and whether they merge or separate again decides what they leave behind. I computed detailed grids of contact binary models at Magellanic Cloud metallicities and compared the resulting synthetic populations with the observed short-period systems.</p>
+  <p class="paper"><a href="#">Menon et al. (2021), MNRAS 507, 5013</a></p>
+</div>
+
+<div class="entry">
+  <h3>Supernova 1987A</h3>
+  <figure>
+    <img src="plots/sn1987a.png" alt="Light curves for explosion models based on binary-merger progenitors">
+    <figcaption>Caption for the figure goes here.</figcaption>
+  </figure>
+  <p>The progenitor of SN 1987A was a blue supergiant, which is hard to explain from a single star. I modelled the explosions of binary-merger progenitors and found that their light curves and mixing properties match the observations of 1987A, tying the supernova directly to a merger history.</p>
+  <p class="paper"><a href="#">Menon et al. (2021), ApJ 914, 4</a></p>
+</div>
+
+<div class="entry">
+  <h3>R Coronae Borealis stars</h3>
+  <figure>
+    <img src="plots/rcb.png" alt="Post-merger models for R Coronae Borealis stars">
+    <figcaption>Caption for the figure goes here.</figcaption>
+  </figure>
+  <p>R Coronae Borealis stars are rare hydrogen-deficient, carbon-rich supergiants. I followed the nucleosynthesis in post-merger models of CO and He white dwarfs and showed that they reproduce the unusual surface abundances of these stars, and can account for a population of presolar graphite grains.</p>
+  <p class="paper"><a href="#">Menon et al.</a></p>
+</div>
+
+<footer>&copy; 2026 Athira Menon</footer>
+
+</div>
+</body>
+</html>
