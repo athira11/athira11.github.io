@@ -6,8 +6,78 @@
   <title>Dr. Athira Menon</title>
   <link rel="stylesheet" href="style.css">
   <style>
-  .main-content p { text-align: justify; hyphens: auto; }
-</style>
+    .main-content p { text-align: justify; hyphens: auto; }
+
+    .carousel { position: relative; margin: 0 0 1rem; }
+
+    .carousel-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;        /* fixed frame, so the layout never jumps */
+      background: #0b0b12;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;       /* only the visible slide is clickable */
+      transition: opacity 0.4s ease;
+    }
+
+    .carousel-slide.active { opacity: 1; pointer-events: auto; }
+
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;        /* whole image visible, portrait and landscape alike */
+    }
+
+    .carousel-caption {
+      font-size: 0.9rem;
+      color: #666;
+      text-align: center;
+      margin: 0.5rem 0 0;
+      min-height: 1.4em;          /* stops the caption line collapsing */
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      border: none;
+      font-size: 1.4rem;
+      line-height: 1;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      border-radius: 3px;
+      z-index: 2;                 /* keeps the arrows above the slide link */
+    }
+
+    .carousel-btn:hover { background: rgba(0,0,0,0.7); }
+    .carousel-prev { left: 0.5rem; }
+    .carousel-next { right: 0.5rem; }
+
+    .carousel-dots { text-align: center; margin-top: 0.5rem; }
+
+    .carousel-dots button {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      margin: 0 4px;
+      border: none;
+      border-radius: 50%;
+      background: #ccc;
+      cursor: pointer;
+    }
+
+    .carousel-dots button.active { background: #0366d6; }
+  </style>
 </head>
 
 <body>
@@ -55,11 +125,37 @@
 
        <p> As of October 2025, I have donned the observer's hat for the first time, after winning 6 nights through NSF's NOIRLab on the 4m SOAR telescope, Chile. I am leading the 
          largest focused observing campaign on short-period massive contact binaries in the Magellanic Clouds, overseeing data acquisition, reduction and extraction. 
-         This will lead to a homogeneously analysed collection of light curves and radial velocity data on these enigmatic "peanut stars" with periods under 1 day, that are likely on their way to merge.     
+         This will lead to a homogeneously analysed collection of light curves and radial velocity data on these enigmatic "peanut stars" with periods under 1 day, that are likely on their way to merge.
+        </p>
+
         <p>
           I am currently based at Columbia University (2024-2027), where I balance an active
-          research program as a postdoctoral fellow, while teaching the Core “Frontiers of Science” course.
+          research program as a postdoctoral fellow, while teaching the Core &ldquo;Frontiers of Science&rdquo; course.
         </p>
+
+        <h2>Research</h2>
+        <div class="divider"></div>
+
+        <div class="carousel" id="researchCarousel">
+          <div class="carousel-frame">
+
+            <a class="carousel-slide active" href="research.html#mergers"
+               data-caption="Blue supergiants: the evidence of stellar mergers">
+              <img src="Images/BSGs.jpg" alt="Blue supergiants">
+            </a>
+
+            <a class="carousel-slide" href="research.html#contact-binaries"
+               data-caption="Contact-binary stars">
+              <img src="Images/CB_image.jpg" alt="Contact-binary stars">
+            </a>
+
+            <button class="carousel-btn carousel-prev" aria-label="Previous">&#8249;</button>
+            <button class="carousel-btn carousel-next" aria-label="Next">&#8250;</button>
+          </div>
+          <p class="carousel-caption"></p>
+          <div class="carousel-dots"></div>
+        </div>
+
       </main>
 
       <!-- RIGHT-SIDE PHOTO -->
@@ -73,5 +169,36 @@
       <p>&copy; 2025 Athira Menon</p>
     </footer>
   </div>
+
+  <script>
+  (function () {
+    var root    = document.getElementById('researchCarousel');
+    var slides  = root.querySelectorAll('.carousel-slide');
+    var caption = root.querySelector('.carousel-caption');
+    var dotBox  = root.querySelector('.carousel-dots');
+    var i = 0;
+
+    // one dot per slide
+    slides.forEach(function (_, n) {
+      var d = document.createElement('button');
+      d.setAttribute('aria-label', 'Slide ' + (n + 1));
+      d.addEventListener('click', function () { show(n); });
+      dotBox.appendChild(d);
+    });
+    var dots = dotBox.querySelectorAll('button');
+
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
+      caption.textContent = slides[i].dataset.caption;
+    }
+
+    root.querySelector('.carousel-prev').addEventListener('click', function () { show(i - 1); });
+    root.querySelector('.carousel-next').addEventListener('click', function () { show(i + 1); });
+
+    show(0);   // sets the first caption and dot
+  })();
+  </script>
 </body>
 </html>
