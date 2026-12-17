@@ -1,136 +1,141 @@
-/* Base layout */
+/* ---- base ---- */
+:root {
+  --ink: #1c1c1e;
+  --muted: #5a5a60;
+  --rule: #e2e0da;
+  --bg: #fcfbf8;
+  --accent: #2f5d7c;
+}
+
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  line-height: 1.6;
-  color: #222;
-  background-color: #ffffff;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
-.page {
-  max-width: 980px;
+.wrap {
+  max-width: 760px;
   margin: 0 auto;
-  padding: 2rem 1.5rem 3rem;
+  padding: 0 24px 80px;
 }
 
-/* Header */
-.site-header {
-  text-align: center;
-  margin-bottom: 1.5rem;
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(47,93,124,0.3); }
+a:hover { border-bottom-color: var(--accent); }
+
+/* ---- header ---- */
+header { padding: 56px 0 0; }
+
+h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
 }
 
-.site-header h1 {
-  font-size: 2.4rem;
-  margin: 0 0 0.2rem;   /* smaller gap above subtitle */
+.tagline {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 0 0 18px;
 }
 
-.subtitle {
-  margin: 0;
-  font-size: 1.05rem;
-  color: #555;
+.profiles {
+  font-size: 15px;
+  margin: 0 0 28px;
+}
+.profiles a { margin-right: 18px; }
+
+/* ---- nav tabs ---- */
+nav {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+  margin-bottom: 44px;
+}
+nav a {
+  font-size: 15px;
+  margin-right: 26px;
+  border-bottom: none;
+  color: var(--muted);
+}
+nav a:hover { color: var(--ink); }
+nav a.active { color: var(--ink); font-weight: 600; }
+
+/* ---- sections ---- */
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0 0 20px;
 }
 
-/* Google Scholar | ADS line */
-.links-line {
-  margin-top: 0.4rem;
-  font-size: 1rem;
+p { margin: 0 0 18px; }
+
+/* ---- home photo ---- */
+.portrait {
+  width: 190px;
+  border-radius: 3px;
+  float: right;
+  margin: 4px 0 20px 28px;
 }
 
-.links-line a {
-  color: dodgerblue;
-  text-decoration: none;
-  font-weight: 500;
+/* ---- research entries ---- */
+.entry {
+  margin: 0 0 64px;
+  clear: both;
 }
-
-.links-line a:hover {
-  text-decoration: underline;
-  color: #1e90ff; /* slightly deeper dodgerblue on hover */
+.entry h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 16px;
 }
-
-/* Three-column content area: sidebar | text | photo */
-.content-layout {
-  display: grid;
-  grid-template-columns: 160px 1fr 230px;
-  gap: 2rem;
-  align-items: flex-start;
-}
-
-/* Sidebar nav */
-.sidebar {
-  padding-top: 0.5rem;
-}
-
-.site-nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.site-nav a {
-  text-decoration: none;
-  color: #0366d6;
-}
-
-.site-nav a:hover {
-  text-decoration: underline;
-}
-
-/* Main text */
-.main-content h2 {
-  font-size: 1.5rem;
-  margin-bottom: 0.3rem;
-}
-
-.divider {
-  height: 1px;
-  background-color: #ddd;
-  margin: 0 0 1.5rem;
-}
-
-/* Photo on the right */
-.photo-area {
-  text-align: center;
-  padding-top: 0.5rem;
-}
-
-.profile-pic {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  object-fit: cover;
+.entry figure { margin: 0 0 16px; }
+.entry img {
+  width: 100%;
   display: block;
-  margin: 0 auto;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #fff;
+}
+.entry figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.paper {
+  font-size: 15px;
+  margin: 0;
 }
 
-/* Footer */
-.site-footer {
-  margin-top: 3rem;
-  font-size: 0.9rem;
-  color: #555;
-  border-top: 1px solid #eee;
-  padding-top: 1rem;
-  text-align: center;
+/* ---- contact ---- */
+.contact-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+.contact-row .label {
+  color: var(--muted);
+  min-width: 90px;
 }
 
-/* Responsive: stack columns on small screens */
-@media (max-width: 800px) {
-  .content-layout {
-    grid-template-columns: 1fr;
-  }
+/* ---- footer ---- */
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+  clear: both;
+}
 
-  .sidebar {
-    text-align: center;
-  }
-
-  .site-nav ul {
-    align-items: center;
-  }
-
-  .photo-area {
-    margin-top: 1.5rem;
-  }
+@media (max-width: 560px) {
+  .portrait { float: none; margin: 0 0 24px; width: 100%; max-width: 240px; }
+  nav a { margin-right: 18px; }
 }
